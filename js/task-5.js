@@ -3,3 +3,12 @@ function getRandomHexColor() {
     .toString(16)
     .padStart(6, 0)}`;
 }
+
+const changeButton = document.querySelector('.change-color');
+const spanColor = document.querySelector('.color');
+const body = document.querySelector('body');
+changeButton.addEventListener('click', () => {
+  const randomColor = getRandomHexColor();
+  spanColor.textContent = randomColor;
+  body.style.backgroundColor = randomColor;
+});
