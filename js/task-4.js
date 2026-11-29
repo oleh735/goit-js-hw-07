@@ -3,10 +3,10 @@ const result = {};
 formInput.addEventListener('submit', event => {
   event.preventDefault();
   const formData = new FormData(event.target);
-  const passwordInput = formData.get('password');
-  const emailInput = formData.get('email');
+  const passwordInput = formData.get('password').trim();
+  const emailInput = formData.get('email').trim();
   if (passwordInput.length === 0 || emailInput.length === 0) {
-    console.log('All form fields must be filled in');
+    alert('All form fields must be filled in');
     return;
   }
   result.password = passwordInput.trim();
